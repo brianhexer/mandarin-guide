@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Level 3 Test - Mandarin Guide</title>
+    <meta name="theme-color" content="#000000" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/layout.js" defer></script>
+    <script src="js/app.js" defer></script>
+</head>
+
+<body class="bg-black text-white">
+    <main class="main-content pb-24">
+        <div class="p-6 md:p-10">
+            <div class="w-full max-w-[95%] mx-auto">
+                <article class="content-page card p-6 mb-8" data-page-id="level3-test">
+                    <h3 class="card-title text-xl font-semibold mb-4">Level 3 Checkout: Advanced Grammar</h3>
+                    <p class="mb-5 text-slate-400 leading-relaxed">Test your knowledge of complements, comparisons, and
+                        idioms before the final real-world chapters.</p>
+
+                    <div id="quiz-container" class="space-y-6">
+                        <!-- Questions injected by JS -->
+                    </div>
+
+                    <div id="quiz-result"
+                        class="hidden mt-8 text-center bg-slate-50 p-6 rounded-xl border border-slate-200">
+                        <h4 class="text-2xl font-bold mb-2 text-slate-800">Score: <span id="score-display">0</span>/10
+                        </h4>
+                        <p id="feedback-msg" class="text-slate-300 mb-4"></p>
+                        <div class="flex justify-center gap-3">
+                            <button onclick="location.reload()"
+                                class="px-6 py-2 bg-slate-200 text-white rounded-lg hover:bg-slate-300 font-bold transition-colors">Retry</button>
+                            <button id="next-level-btn" onclick="window.location.href='chapter1.html'"
+                                class="hidden px-6 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 font-bold shadow-lg shadow-purple-500/30 transition-all">Start
+                                Level 4</button>
+                        </div>
+                    </div>
+
+                    <div class="page-footer-nav mt-8">
+                        <div class="flex gap-3">
+                            <button class="prev-page-btn" onclick="window.location.href='lesson23.html'">
+                                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M7 16l-4-4m0 0l4-4m-4 4h18"></path>
+                                </svg>
+                                <span>Back to Lesson 23</span>
+                            </button>
+                            <button class="home-page-btn" onclick="window.location.href='index.html'">
+                                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6-4a1 1 0 001-1v-4a1 1 0 00-1-1H9a1 1 0 00-1 1v4a1 1 0 001 1h1z">
+                                    </path>
+                                </svg>
+                                <span>Home</span>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const questions = [
+            {
+                q: "How do you say 'A is bigger than B'?",
+                opts: ["A bǐ B dà", "A gēn B dà", "A dà B", "A shì B dà"],
+                a: 0,
+                explain: "The pattern for comparison is 'A bǐ B [Adjective]'. 'A bǐ B dà' = A compared to B is big."
+            },
+            {
+                q: "Translate: 'He speaks fast' (using Degree Complement)",
+                opts: ["Tā shuō kuài", "Tā shuō de kuài", "Tā kuài shuō", "Tā yǒu kuài"],
+                a: 1,
+                explain: "When describing HOW an action is done, use 'Verb + de (得) + Adjective'. 'Shuō de kuài'."
+            },
+            {
+                q: "What type of complement is 'Kàn wán' (Finish reading)?",
+                opts: ["Directional", "Result", "Potential", "Degree"],
+                a: 1,
+                explain: "'Wán' (finish) indicates the RESULT of the reading action. This is a Result Complement."
+            },
+            {
+                q: "What does 'Yī... Jiù...' structure mean?",
+                opts: ["Although... But", "As soon as... Then", "Because... Therefore", "Not only... But also"],
+                a: 1,
+                explain: "'Yī' (One/Once) ... 'Jiù' (Then) means 'As soon as... then...'. E.g., 'Others leave, I leave' (Yī... Jiù...)."
+            },
+            {
+                q: "What does the idiom 'Mǎ mǎ hū hū' mean?",
+                opts: ["Horse horse tiger tiger", "Very fast", "So-so / Careless", "Very dangerous"],
+                a: 2,
+                explain: "Literally 'Horse horse tiger tiger', it means just okay, mediocre, or careless."
+            },
+            {
+                q: "What is the meaning of idiom 'Huà shé tiān zú'?",
+                opts: ["Draw snake add feet (Ruining by overdoing)", "Draw snake eat foot", "Draw snake very long", "Snake has no feet"],
+                a: 0,
+                explain: "It refers to ruining something that was already fine by adding unnecessary extras."
+            },
+            {
+                q: "What does 'Rén shān rén hǎi' describe?",
+                opts: ["A beautiful landscape", "A huge crowd of people", "A mountain climb", "A beach vacation"],
+                a: 1,
+                explain: "'People mountain people sea' describes extremely crowded places."
+            },
+            {
+                q: "Translate: 'I can understand (listening)' (Potential Complement)",
+                opts: ["Wǒ tīng dǒng", "Wǒ tīng de dǒng", "Wǒ tīng bù dǒng", "Wǒ néng tīng"],
+                a: 1,
+                explain: "'Tīng de dǒng' means 'Can understand'. 'Tīng bù dǒng' means 'Cannot understand'."
+            },
+            {
+                q: "Translate: 'He ran into the room' (using Directional verb)",
+                opts: ["Tā pǎo jìn fángjiān", "Tā pǎo jìn lái fángjiān", "Tā pǎo zài fángjiān", "Tā qù fángjiān pǎo"],
+                a: 0,
+                explain: "'Pǎo' (run) + 'jìn' (enter) + 'fángjiān' (room). Use Compound Directional Complements for motion."
+            },
+            {
+                q: "Complete: '_______ tā shì wàiguó rén, mòu Mandarin hěn hǎo' (Even though...)",
+                opts: ["Suīrán (虽然)", "Yīnwei (因为)", "Dànshì (但是)", "Rúguǒ (如果)"],
+                a: 0,
+                explain: "'Suīrán' means 'Although' or 'Even though'. The second part usually follows with 'dànshì' (but)."
+            }
+        ];
+
+        const container = document.getElementById('quiz-container');
+        let userAnswers = new Array(questions.length).fill(null);
+
+        function render() {
+            container.innerHTML = '';
+            questions.forEach((q, idx) => {
+                const qEl = document.createElement('div');
+                qEl.className = 'quiz-card bg-white border border-slate-200 p-4 rounded-lg shadow-sm transition-all';
+                qEl.id = `q-${idx}`;
+
+                const title = document.createElement('h4');
+                title.className = 'font-bold text-slate-800 mb-3';
+                title.innerText = `${idx + 1}. ${q.q}`;
+                qEl.appendChild(title);
+
+                const optsDiv = document.createElement('div');
+                optsDiv.className = 'grid grid-cols-1 sm:grid-cols-2 gap-2';
+
+                q.opts.forEach((opt, oIdx) => {
+                    const btn = document.createElement('button');
+                    let baseClass = 'text-left px-4 py-2 rounded border border-slate-200 transition-colors text-sm text-slate-300 w-full';
+
+                    if (userAnswers[idx] === oIdx) {
+                        baseClass += ' bg-blue-50 border-blue-500 text-blue-700 font-semibold';
+                    } else {
+                        baseClass += ' hover:bg-slate-50';
+                    }
+
+                    btn.className = baseClass;
+                    btn.innerText = opt;
+                    btn.onclick = () => {
+                        if (container.classList.contains('graded')) return;
+                        userAnswers[idx] = oIdx;
+                        render();
+                        checkCompletion();
+                    };
+                    optsDiv.appendChild(btn);
+                });
+                qEl.appendChild(optsDiv);
+
+                const explainDiv = document.createElement('div');
+                explainDiv.id = `explain-${idx}`;
+                explainDiv.className = 'hidden mt-3 pt-3 border-t border-slate-100 text-sm';
+                qEl.appendChild(explainDiv);
+
+                container.appendChild(qEl);
+            });
+            checkCompletion();
+        }
+
+        function checkCompletion() {
+            if (container.classList.contains('graded')) return;
+            if (!userAnswers.includes(null)) {
+                if (!document.getElementById('submit-quiz-btn')) {
+                    const btn = document.createElement('button');
+                    btn.id = 'submit-quiz-btn';
+                    btn.className = 'w-full py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl mt-6 shadow-lg shadow-blue-500/30 transition-all cursor-pointer';
+                    btn.innerText = 'Submit Answers';
+                    btn.onclick = gradeQuiz;
+                    container.appendChild(btn);
+                }
+            }
+        }
+
+        function gradeQuiz() {
+            let score = 0;
+            container.classList.add('graded');
+
+            questions.forEach((q, idx) => {
+                const userAns = userAnswers[idx];
+                const isCorrect = userAns === q.a;
+                if (isCorrect) score++;
+
+                const qEl = document.getElementById(`q-${idx}`);
+                const optsDiv = qEl.querySelector('.grid');
+                const buttons = optsDiv.querySelectorAll('button');
+
+                buttons[q.a].classList.add('bg-green-100', 'border-green-500', 'text-green-800');
+
+                if (!isCorrect && userAns !== null) {
+                    buttons[userAns].classList.remove('bg-blue-50', 'border-blue-500', 'text-blue-700');
+                    buttons[userAns].classList.add('bg-red-100', 'border-red-500', 'text-red-800');
+                }
+
+                const explainDiv = document.getElementById(`explain-${idx}`);
+                explainDiv.innerHTML = `<span class="font-bold ${isCorrect ? 'text-green-600' : 'text-red-600'}">${isCorrect ? 'Correct!' : 'Incorrect.'}</span> <span class="text-slate-300">${q.explain}</span>`;
+                explainDiv.classList.remove('hidden');
+            });
+
+            document.getElementById('quiz-result').classList.remove('hidden');
+            document.getElementById('score-display').innerText = score;
+
+            const feedback = document.getElementById('feedback-msg');
+            const nextBtn = document.getElementById('next-level-btn');
+
+            document.getElementById('submit-quiz-btn').classList.add('hidden');
+
+            if (score > 5) {
+                feedback.innerHTML = "Fantastic! You are ready for the advanced Chapters.";
+                feedback.className = "text-green-600 font-bold mb-4";
+                nextBtn.classList.remove('hidden');
+            } else {
+                feedback.innerHTML = "Review the explanations above and try again.";
+                feedback.className = "text-orange-600 font-bold mb-4";
+                nextBtn.classList.add('hidden');
+            }
+            document.getElementById('quiz-result').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        render();
+    </script>
+</body>
+
+</html>

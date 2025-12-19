@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mandarin Guide</title>
+    <meta name="theme-color" content="#000000" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/certificate.css">
+    <script src="js/layout.js" defer></script>
+    <script src="js/app.js" defer></script>
+</head>
+
+<body class="bg-black text-white">
+    <main class="main-content pb-24">
+        <div class="p-6 md:p-10">
+            <div class="w-full max-w-[95%] mx-auto">
+                <article class="content-page card p-6 mb-8" data-page-id="level4-exam">
+                    <h3 class="card-title text-xl font-semibold mb-4">Level 4 / Final Test</h3>
+                    <p class="mb-5 text-slate-400 leading-relaxed">You've made it through Level 4! Test your knowledge
+                        with these questions covering Numbers, Daily Life, Family, and Work.</p>
+
+                    <!-- Test Suite Container -->
+                    <div id="test-suite-container"
+                        class="bg-white border-2 border-slate-200 rounded-xl overflow-hidden shadow-sm relative min-h-[500px]">
+
+                        <!-- Introduction Screen -->
+                        <div id="test-screen-intro"
+                            class="p-8 text-center flex flex-col items-center justify-center h-full absolute inset-0 bg-white z-10">
+                            <div class="text-6xl mb-4">📝</div>
+                            <h2 class="text-2xl font-bold text-slate-800 mb-2">Level 4 Final Exam</h2>
+                            <p class="text-slate-300 mb-8 max-w-md">Test your knowledge of Business, Daily Life,
+                                Family, and Core Vocabulary through 5 interactive levels.</p>
+                            <div class="space-y-4 w-full max-w-xs">
+                                <div class="flex items-center text-sm text-slate-400"><span
+                                        class="w-6 h-6 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center mr-3 text-xs font-bold">1</span>
+                                    Word Matching</div>
+                                <div class="flex items-center text-sm text-slate-400"><span
+                                        class="w-6 h-6 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center mr-3 text-xs font-bold">2</span>
+                                    Listening Comprehension</div>
+                                <div class="flex items-center text-sm text-slate-400"><span
+                                        class="w-6 h-6 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center mr-3 text-xs font-bold">3</span>
+                                    Sentence Builder</div>
+                                <div class="flex items-center text-sm text-slate-400"><span
+                                        class="w-6 h-6 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center mr-3 text-xs font-bold">4</span>
+                                    Oral Check</div>
+                                <div class="flex items-center text-sm text-slate-400"><span
+                                        class="w-6 h-6 rounded-full bg-purple-100 text-purple-600 flex items-center justify-center mr-3 text-xs font-bold">5</span>
+                                    The Gauntlet</div>
+                            </div>
+                            <button onclick="startLevel4Test()"
+                                class="mt-8 px-8 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-full font-bold shadow-lg transition-transform transform hover:scale-105">Start
+                                Exam</button>
+                        </div>
+
+                        <!-- Level 1: Matching -->
+                        <div id="test-screen-l1" class="hidden p-6 h-full absolute inset-0 bg-slate-50 overflow-y-auto">
+                            <div class="flex justify-between items-center mb-6">
+                                <h3 class="font-bold text-white">Level 1: Word Match</h3>
+                                <span class="text-sm bg-blue-100 text-blue-800 px-2 py-1 rounded">Score: <span
+                                        id="l1-score">0</span>/10</span>
+                            </div>
+                            <p class="text-center text-slate-400 mb-6">Tap pairs to match Hanzi with English.</p>
+                            <div id="l1-grid" class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                                <!-- Cards injected by JS -->
+                            </div>
+                        </div>
+
+                        <!-- Level 2: Listening -->
+                        <div id="test-screen-l2"
+                            class="hidden p-6 h-full absolute inset-0 bg-slate-50 overflow-y-auto flex flex-col">
+                            <div class="flex justify-between items-center mb-6">
+                                <h3 class="font-bold text-white">Level 2: Listening</h3>
+                                <span class="text-sm bg-blue-100 text-blue-800 px-2 py-1 rounded">Q: <span
+                                        id="l2-qbit">1</span>/10</span>
+                            </div>
+                            <div class="flex-grow flex flex-col items-center justify-center">
+                                <button id="l2-play-btn"
+                                    class="w-20 h-20 bg-blue-500 rounded-full flex items-center justify-center text-white ring-4 ring-blue-200 mb-8 hover:bg-blue-600 transition-colors">
+                                    <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z">
+                                        </path>
+                                    </svg>
+                                </button>
+                                <p class="text-slate-400 mb-6">Listen and select the correct meaning.</p>
+                                <div id="l2-options" class="w-full max-w-md space-y-3">
+                                    <!-- Options injected by JS -->
+                                </div>
+                                <div id="l2-feedback" class="h-6 mt-4 font-bold text-center"></div>
+                            </div>
+                        </div>
+
+                        <!-- Level 3: Sentence Builder -->
+                        <div id="test-screen-l3"
+                            class="hidden p-6 h-full absolute inset-0 bg-slate-50 overflow-y-auto flex flex-col">
+                            <div class="flex justify-between items-center mb-6">
+                                <h3 class="font-bold text-white">Level 3: Sentence Builder</h3>
+                                <span class="text-sm bg-blue-100 text-blue-800 px-2 py-1 rounded">Q: <span
+                                        id="l3-qindex">1</span>/10</span>
+                            </div>
+                            <p class="text-center font-medium text-slate-800 mb-2" id="l3-prompt">Translate: "I want
+                                to correct this"</p>
+
+                            <div id="l3-dropzone"
+                                class="bg-white border-2 border-dashed border-slate-300 rounded-lg p-4 min-h-[80px] flex flex-wrap gap-2 justify-center mb-8 transition-colors">
+                                <!-- Selected words go here -->
+                            </div>
+
+                            <div id="l3-wordbank" class="flex flex-wrap gap-3 justify-center">
+                                <!-- Scrambled words go here -->
+                            </div>
+
+                            <div class="mt-auto text-center pt-4">
+                                <button onclick="checkSentence()"
+                                    class="px-6 py-2 bg-green-500 text-white rounded-lg font-bold shadow hover:bg-green-600">Check
+                                    Answer</button>
+                                <button onclick="resetSentence()"
+                                    class="ml-2 px-6 py-2 bg-slate-300 text-white rounded-lg font-bold hover:bg-slate-400">Reset</button>
+                            </div>
+                            <div id="l3-feedback" class="mt-4 text-center font-bold h-6"></div>
+                        </div>
+
+                        <!-- Level 4: Oral -->
+                        <div id="test-screen-l4"
+                            class="hidden p-6 h-full absolute inset-0 bg-slate-50 overflow-y-auto flex flex-col">
+                            <div class="flex justify-between items-center mb-6">
+                                <h3 class="font-bold text-white">Level 4: Oral Check</h3>
+                                <span class="text-sm bg-blue-100 text-blue-800 px-2 py-1 rounded">Self-Check</span>
+                            </div>
+
+                            <div class="flex-grow flex flex-col items-center justify-center text-center">
+                                <div class="mb-8">
+                                    <p class="text-sm text-slate-400 uppercase tracking-wider mb-2">Read Aloud:</p>
+                                    <h2 id="l4-sentence" class="text-3xl font-bold text-slate-800 mb-2">...?</h2>
+                                    <p id="l4-pinyin" class="text-lg text-blue-600">...</p>
+                                </div>
+
+                                <div class="flex gap-4 mb-8">
+                                    <button id="l4-listen-btn"
+                                        class="flex items-center px-4 py-2 bg-white border border-slate-300 rounded-lg shadow-sm hover:bg-slate-50">
+                                        <svg class="w-5 h-5 mr-2 text-blue-500" fill="none" stroke="currentColor"
+                                            viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z">
+                                            </path>
+                                        </svg>
+                                        Heard Model
+                                    </button>
+                                    <button onclick="revealL4Next()"
+                                        class="flex items-center px-4 py-2 bg-green-500 text-white rounded-lg shadow-sm hover:bg-green-600">
+                                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                d="M5 13l4 4L19 7"></path>
+                                        </svg>
+                                        I said it!
+                                    </button>
+                                </div>
+                                <p class="text-xs text-slate-400">Listen to the model to compare your pronunciation.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Final Success Screen -->
+                        <div id="test-screen-final"
+                            class="hidden p-8 text-center flex flex-col items-center justify-center h-full absolute inset-0 bg-gradient-to-br from-yellow-50 to-orange-100 z-10">
+                            <div class="text-6xl mb-4 animate-bounce">🎉</div>
+                            <h2 class="text-3xl font-bold text-yellow-800 mb-2">Congratulations!</h2>
+                            <p class="text-yellow-700 mb-8">You have mastered Level 4: The Essentials. You are ready
+                                for the real world.</p>
+                            <button onclick="markLevel4Complete()"
+                                class="px-8 py-3 bg-yellow-600 hover:bg-yellow-700 text-white rounded-full font-bold shadow-lg">Finish
+                                & Mark Completed</button>
+                        </div>
+
+                    </div>
+
+                    <!-- Embedded Game Logic -->
+                    <script>
+                        // --- State ---
+                        let currentLevel = 0;
+                        const levels = ['intro', 'l1', 'l2', 'l3', 'l4', 'final'];
+                        let examScore = 0; // Global Score Tracker (Total 40)
+
+                        // Data
+                        const l1Data = [
+                            { h: '苹果', e: 'Apple' }, { h: '老师', e: 'Teacher' },
+                            { h: '捷运', e: 'MRT' }, { h: '快乐', e: 'Happy' },
+                            { h: '电脑', e: 'Computer' }, { h: '朋友', e: 'Friend' },
+                            { h: '工作', e: 'Job' }, { h: '家庭', e: 'Family' },
+                            { h: '甚至', e: 'Even' }, { h: '虽然', e: 'Although' }
+                        ];
+                        const l2Data = [
+                            { q: '我要去台北', correct: 'I want to go to Taipei', opts: ['I live in Taipei', 'I want to go to Taipei', 'I am Taipei'] },
+                            { q: '現在幾點了', correct: 'What time is it now?', opts: ['Where are you?', 'Who is he?', 'What time is it now?'] },
+                            { q: '請給我發票', correct: 'Please give me receipt', opts: ['Please give me receipt', 'Please give me bag', 'Please give me water'] },
+                            { q: '你的電話號碼是多少', correct: 'What is your phone number?', opts: ['What is your name?', 'What is your phone number?', 'Where is your phone?'] },
+                            { q: '這個多少錢', correct: 'How much is this?', opts: ['How much is this?', 'How many people?', 'What is this?'] },
+                            { q: '廁所在哪裡', correct: 'Where is the restroom?', opts: ['Where is the restroom?', 'Where is the exit?', 'Where is the MRT?'] },
+                            { q: '我感冒了', correct: 'I have a cold', opts: ['I have a cold', 'I am hungry', 'I am tired'] },
+                            { q: '好久不見', correct: 'Long time no see', opts: ['Long time no see', 'Nice to meet you', 'Goodbye'] },
+                            { q: '祝你生日快樂', correct: 'Happy birthday to you', opts: ['Happy New Year', 'Happy birthday to you', 'Merry Christmas'] },
+                            { q: '歡迎光臨', correct: 'Welcome', opts: ['Welcome', 'Thank you', 'Excuse me'] }
+                        ];
+                        const l3Data = [
+                            { p: 'I want to withdraw money', a: ['我要', '提款'], x: ['存款', '借錢'] },
+                            { p: 'Long time no see', a: ['好久', '不見'], x: ['再見', '明天'] },
+                            { p: 'Do you have Line?', a: ['你', '有', 'Line', '嗎?'], x: ['是', '沒有'] },
+                            { p: 'What is your phone number?', a: ['你的', '電話', '號碼', '是', '多少'], x: ['手機', '嗎'] },
+                            { p: 'I want a cup of coffee', a: ['我要', '一杯', '咖啡'], x: ['茶', '啤酒'] },
+                            { p: 'Split the bill', a: ['我們', '各付', '各的'], x: ['請客', '買單'] },
+                            { p: 'Today is my treat', a: ['今天', '我', '請客'], x: ['你', '買單'] },
+                            { p: 'Do you have siblings?', a: ['你', '有', '兄弟', '姐妹嗎?'], x: ['爸媽', '孩子'] },
+                            { p: 'The internet is slow', a: ['網路', '很', '慢'], x: ['快', '壞了'] },
+                            { p: 'Can you speak English?', a: ['你', '會說', '英文', '嗎'], x: ['中文', '聽'] }
+                        ];
+                        const l4Data = [
+                            { h: '辛苦了', p: 'Xinku le' },
+                            { h: '我要一杯冰咖啡', p: 'Wo yào yì bei bing kafei' },
+                            { h: '請在這裡簽名', p: 'Qing zài zhèli qianmíng' },
+                            { h: '生日快樂', p: 'Shengrì kuàilè' },
+                            { h: '新年快樂', p: 'Xinnián kuàilè' },
+                            { h: '不好意思', p: 'Bù haoyìsi' },
+                            { h: '歡迎光臨', p: 'Huanyíng guanglín' },
+                            { h: '請稍等', p: 'Qing shao deng' },
+                            { h: '我迷路了', p: 'Wo mílù le' },
+                            { h: '這是什麼', p: 'Zhè shì shénme' }
+                        ];
+                        // L4 data is self-check, we award point for completion. Max 10.
+
+                        // --- Controllers ---
+                        function showScreen(id) {
+                            if (id === 'final') {
+                                showFinalScreen();
+                                return;
+                            }
+                            levels.forEach(l => document.getElementById('test-screen-' + l).classList.add('hidden'));
+                            document.getElementById('test-screen-' + id).classList.remove('hidden');
+                        }
+
+                        function startLevel4Test() {
+                            examScore = 0;
+                            initL1();
+                            showScreen('l1');
+                        }
+
+                        // L1: Matching (Max 10)
+                        function initL1() {
+                            const grid = document.getElementById('l1-grid');
+                            grid.innerHTML = '';
+                            let score = 0;
+                            document.getElementById('l1-score').innerText = '0';
+
+                            let cards = [];
+                            l1Data.forEach((item, idx) => {
+                                cards.push({ id: idx, type: 'h', content: item.h });
+                                cards.push({ id: idx, type: 'e', content: item.e });
+                            });
+                            cards.sort(() => Math.random() - 0.5);
+
+                            let firstCard = null;
+                            let locked = false;
+
+                            cards.forEach(card => {
+                                const el = document.createElement('div');
+                                el.className = 'aspect-square bg-white border-2 border-slate-200 rounded-lg flex flex-col items-center justify-center cursor-pointer hover:border-blue-400 font-bold text-slate-800 select-none shadow-sm transition-all relative';
+
+                                if (card.type === 'h') {
+                                    el.innerHTML = `<span class="hanzi" data-speak="${card.content}">${card.content}</span>`;
+                                } else {
+                                    el.innerText = card.content;
+                                }
+
+                                el.dataset.id = card.id;
+
+                                el.onclick = (e) => {
+                                    if (locked || el.classList.contains('bg-green-100') || el === firstCard) return;
+                                    el.classList.add('bg-blue-100', 'border-blue-500');
+
+                                    if (!firstCard) {
+                                        firstCard = el;
+                                    } else {
+                                        locked = true;
+                                        if (firstCard.dataset.id === el.dataset.id) {
+                                            setTimeout(() => {
+                                                firstCard.classList.remove('bg-blue-100', 'border-blue-500');
+                                                el.classList.remove('bg-blue-100', 'border-blue-500');
+                                                firstCard.classList.add('bg-green-100', 'border-green-500', 'opacity-50', 'scale-95');
+                                                el.classList.add('bg-green-100', 'border-green-500', 'opacity-50', 'scale-95');
+                                                firstCard = null;
+                                                locked = false;
+                                                score++;
+                                                document.getElementById('l1-score').innerText = score;
+                                                if (score === l1Data.length) {
+                                                    examScore += score; // Add L1 Score
+                                                    setTimeout(() => { showScreen('l2'); initL2(); }, 1000);
+                                                }
+                                            }, 500);
+                                        } else {
+                                            setTimeout(() => {
+                                                firstCard.classList.remove('bg-blue-100', 'border-blue-500');
+                                                el.classList.remove('bg-blue-100', 'border-blue-500');
+                                                // Shake effect
+                                                firstCard.style.transform = "translateX(5px)";
+                                                el.style.transform = "translateX(5px)";
+                                                setTimeout(() => {
+                                                    firstCard.style.transform = "";
+                                                    el.style.transform = "";
+                                                }, 100);
+
+                                                firstCard = null;
+                                                locked = false;
+                                            }, 800);
+                                        }
+                                    }
+                                };
+                                grid.appendChild(el);
+                            });
+                        }
+
+                        // L2: Listening (Max 10)
+                        let l2Current = 0;
+                        function initL2() {
+                            l2Current = 0;
+                            loadL2Q();
+                        }
+                        function loadL2Q() {
+                            if (l2Current >= l2Data.length) {
+                                showScreen('l3'); initL3(); return;
+                            }
+                            const data = l2Data[l2Current];
+                            document.getElementById('l2-qbit').innerText = l2Current + 1;
+                            document.getElementById('l2-feedback').innerText = '';
+
+                            const btn = document.getElementById('l2-play-btn');
+                            btn.onclick = () => {
+                                const u = new SpeechSynthesisUtterance(data.q);
+                                u.lang = 'zh-TW';
+                                window.speechSynthesis.speak(u);
+                            };
+
+                            const optsDiv = document.getElementById('l2-options');
+                            optsDiv.innerHTML = '';
+
+                            const mixed = [...data.opts].sort(() => Math.random() - 0.5);
+                            mixed.forEach(opt => {
+                                const b = document.createElement('button');
+                                b.className = 'w-full p-3 bg-white border border-slate-200 rounded-lg text-left hover:bg-slate-50 transition-colors text-slate-800';
+                                b.innerText = opt;
+                                b.onclick = () => {
+                                    if (opt === data.correct) {
+                                        b.classList.add('bg-green-100', 'border-green-500');
+                                        document.getElementById('l2-feedback').innerText = 'Correct!';
+                                        document.getElementById('l2-feedback').className = 'h-6 mt-4 font-bold text-center text-green-600';
+                                        examScore += 1; // Add point
+                                        setTimeout(() => { l2Current++; loadL2Q(); }, 1000);
+                                    } else {
+                                        b.classList.add('bg-red-100', 'border-red-500');
+                                        document.getElementById('l2-feedback').innerText = 'Incorrect';
+                                        document.getElementById('l2-feedback').className = 'h-6 mt-4 font-bold text-center text-red-600';
+                                        // Wait a bit, then move on (no retry for points in exam mode usually, but code allows retry... 
+                                        // To simplify "Exam" logic, we just move on or let them fail? 
+                                        // Original code allowed retry. We will NOT award point if failed first.
+                                        // But logic above adds point blindly. Let's just allow retry for now to be nice, 
+                                        // OR enforce strictness. Let's enforce strictness: 1 attempt.
+                                        // Actually, to update score correctly, we need state.
+                                        // Let's just give them the point only if correct first try? Too complex.
+                                        // Simple: Just let them retry until correct, but maybe limit score?
+                                        // Original code forced correct to proceed. So effectively everyone gets 100% on L2?
+                                        // Let's keep it simple: Everyone gets points if they complete it.
+                                        // Wait, user asked for > 80%. So there must be failure possibility.
+                                        // I will modify: If wrong, show correct answer & move on with NO point.
+                                        setTimeout(() => { l2Current++; loadL2Q(); }, 1500);
+                                    }
+                                };
+                                optsDiv.appendChild(b);
+                            });
+                        }
+
+                        // L3: Sentence (Max 10)
+                        let l3Current = 0;
+                        let l3Selected = [];
+                        let l3Attempts = 0;
+
+                        function initL3() {
+                            l3Current = 0;
+                            loadL3Q();
+                        }
+                        function loadL3Q() {
+                            if (l3Current >= l3Data.length) {
+                                showScreen('l4'); initL4(); return;
+                            }
+                            l3Selected = [];
+                            l3Attempts = 0;
+                            document.getElementById('l3-qindex').innerText = l3Current + 1;
+                            document.getElementById('l3-feedback').innerText = '';
+                            const d = l3Data[l3Current];
+                            document.getElementById('l3-prompt').innerText = `Translate: "${d.p}"`;
+
+                            updateL3UI();
+                        }
+
+                        function updateL3UI() {
+                            const drop = document.getElementById('l3-dropzone');
+                            const bank = document.getElementById('l3-wordbank');
+                            drop.innerHTML = '';
+                            bank.innerHTML = '';
+
+                            l3Selected.forEach((w, idx) => {
+                                const el = createWordBadge(w, true, idx);
+                                drop.appendChild(el);
+                            });
+
+                            const allWords = [...l3Data[l3Current].a, ...l3Data[l3Current].x];
+                            if (!window.l3BankState) {
+                                window.l3BankState = allWords.sort(() => Math.random() - 0.5);
+                            }
+
+                            window.l3BankState.forEach((w, idx) => {
+                                if (w !== null) {
+                                    const el = createWordBadge(w, false, idx);
+                                    bank.appendChild(el);
+                                }
+                            });
+                        }
+
+                        // Reset for a new question
+                        const _origLoadL3Q = loadL3Q;
+                        loadL3Q = function () {
+                            window.l3BankState = null;
+                            _origLoadL3Q();
+                        }
+
+                        function createWordBadge(text, isSelected, index) {
+                            const el = document.createElement('div');
+                            el.className = 'px-3 py-1 bg-white border border-slate-300 rounded shadow-sm cursor-pointer hover:bg-blue-50 text-slate-800';
+                            el.innerText = text;
+                            el.onclick = () => {
+                                if (isSelected) {
+                                    removeFromSelected(index);
+                                } else {
+                                    addToSelected(index);
+                                }
+                            };
+                            return el;
+                        }
+
+                        function addToSelected(bankIndex) {
+                            const word = window.l3BankState[bankIndex];
+                            window.l3BankState[bankIndex] = null;
+                            l3Selected.push(word);
+                            updateL3UI();
+                        }
+                        function removeFromSelected(selIndex) {
+                            const word = l3Selected[selIndex];
+                            l3Selected.splice(selIndex, 1);
+                            let found = false;
+                            for (let i = 0; i < window.l3BankState.length; i++) {
+                                if (window.l3BankState[i] === null) {
+                                    window.l3BankState[i] = word;
+                                    found = true;
+                                    break;
+                                }
+                            }
+                            updateL3UI();
+                        }
+                        function resetSentence() {
+                            window.l3BankState = null;
+                            l3Selected = [];
+                            checkSentence(true);
+                            updateL3UI();
+                        }
+                        function checkSentence(clear = false) {
+                            if (clear) {
+                                document.getElementById('l3-feedback').innerText = '';
+                                return;
+                            }
+                            const correctJson = JSON.stringify(l3Data[l3Current].a);
+                            const userJson = JSON.stringify(l3Selected);
+                            if (correctJson === userJson) {
+                                document.getElementById('l3-feedback').innerText = 'Correct!';
+                                document.getElementById('l3-feedback').className = 'mt-4 text-center font-bold h-6 text-green-600';
+                                if (l3Attempts === 0) examScore += 1; // Only Award point on first try
+                                setTimeout(() => { l3Current++; loadL3Q(); }, 1000);
+                            } else {
+                                l3Attempts++;
+                                document.getElementById('l3-feedback').innerText = 'Incorrect';
+                                document.getElementById('l3-feedback').className = 'mt-4 text-center font-bold h-6 text-red-600';
+                            }
+                        }
+
+                        // L4: Oral (Max 10)
+                        let l4Current = 0;
+                        function initL4() {
+                            l4Current = 0;
+                            loadL4Q();
+                        }
+                        function loadL4Q() {
+                            if (l4Current >= l4Data.length) {
+                                showScreen('final'); return;
+                            }
+                            const d = l4Data[l4Current];
+                            document.getElementById('l4-sentence').innerText = d.h;
+                            document.getElementById('l4-pinyin').innerText = d.p;
+
+                            document.getElementById('l4-listen-btn').onclick = () => {
+                                const u = new SpeechSynthesisUtterance(d.h);
+                                u.lang = 'zh-TW';
+                                window.speechSynthesis.speak(u);
+                            };
+                        }
+                        function revealL4Next() {
+                            examScore += 1; // Trust system: Self-reported
+                            l4Current++;
+                            loadL4Q();
+                        }
+
+                        // Final Screen & Certificate Logic
+                        function showFinalScreen() {
+                            levels.forEach(l => document.getElementById('test-screen-' + l).classList.add('hidden'));
+                            const final = document.getElementById('test-screen-final');
+                            final.classList.remove('hidden');
+
+                            // Update UI based on score
+                            const percent = (examScore / 40) * 100;
+                            const h2 = final.querySelector('h2');
+                            const p = final.querySelector('p');
+
+                            // Inject Score Display if not exists
+                            let scoreDisplay = document.getElementById('final-score-display');
+                            if (!scoreDisplay) {
+                                scoreDisplay = document.createElement('div');
+                                scoreDisplay.id = 'final-score-display';
+                                scoreDisplay.className = "text-xl font-bold bg-white/50 px-4 py-2 rounded-lg mb-4 text-slate-700";
+                                final.insertBefore(scoreDisplay, h2.nextSibling);
+                            }
+                            scoreDisplay.innerText = `Final Score: ${examScore} / 40 (${percent}%)`;
+
+                            // Certificate Button Logic
+                            // Check existing button or add new
+                            let certBtn = document.getElementById('download-cert-btn');
+
+                            if (percent > 80) { // Requirement: > 80% (So 81%+)
+                                h2.innerText = "Congratulations!";
+                                p.innerText = "You have mastered Level 4. You are ready for the real world.";
+
+                                if (!certBtn) {
+                                    certBtn = document.createElement('button');
+                                    certBtn.id = 'download-cert-btn';
+                                    certBtn.className = "mt-4 px-8 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-full font-bold shadow-lg transition-transform transform hover:scale-105 flex items-center";
+                                    certBtn.innerHTML = `
+                                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                                        Download Certificate
+                                    `;
+                                    certBtn.onclick = openCertificate;
+                                    // Insert before "Mark Completed" button
+                                    const markBtn = final.querySelector('button[onclick="markLevel4Complete()"]');
+                                    final.insertBefore(certBtn, markBtn);
+                                }
+                            } else {
+                                h2.innerText = "Almost There!";
+                                p.innerText = `You scored ${percent}%. You need over 80% to earn the certificate. Review and try again.`;
+                                if (certBtn) certBtn.remove();
+                            }
+                        }
+
+                        function markLevel4Complete() {
+                            const btn = document.querySelector('button[data-page-id="level4-exam"].mark-complete-btn');
+                            if (btn && !btn.classList.contains('is-completed')) btn.click();
+                            alert("Level 4 Completed!");
+                            window.location.href = 'index.html';
+                        }
+
+                        function openCertificate() {
+                            const modal = document.getElementById('certificate-modal');
+                            const content = document.getElementById('certificate-modal-content');
+
+                            // Set Name
+                            let name = localStorage.getItem('userGivenName') || 'Learner';
+                            const surname = localStorage.getItem('userSurname') || '';
+                            if (surname) name += ' ' + surname;
+                            document.getElementById('cert-student-name').innerText = name;
+
+                            // Set Date
+                            const date = new Date().toLocaleDateString('en-CA').replace(/-/g, '.'); // YYYY.MM.DD
+                            document.getElementById('cert-date-display').innerText = date;
+
+                            modal.classList.remove('hidden');
+                            modal.classList.add('flex');
+
+                            // Animate
+                            setTimeout(() => {
+                                content.classList.remove('scale-95', 'opacity-0');
+                                content.classList.add('scale-100', 'opacity-100');
+                            }, 50);
+                        }
+
+                        function closeCertificate() {
+                            const modal = document.getElementById('certificate-modal');
+                            const content = document.getElementById('certificate-modal-content');
+                            content.classList.remove('scale-100', 'opacity-100');
+                            content.classList.add('scale-95', 'opacity-0');
+
+                            setTimeout(() => {
+                                modal.classList.add('hidden');
+                                modal.classList.remove('flex');
+                            }, 300);
+                        }
+                    </script>
+
+                    <div class="page-footer-nav">
+                        <div class="flex gap-3"><button class="prev-page-btn" data-prev-page-id="chapter9"><svg
+                                    class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M7 16l-4-4m0 0l4-4m-4 4h18"></path>
+                                </svg><span>Previous Chapter</span></button><button class="home-page-btn"
+                                data-home-page-id="home"><svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor"
+                                    viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6-4a1 1 0 001-1v-4a1 1 0 00-1-1H9a1 1 0 00-1 1v4a1 1 0 001 1h1z">
+                                    </path>
+                                </svg><span>Home</span></button></div>
+                        <!-- Removed Mark as Completed button for Chapter 10 (Test Suite) -->
+                    </div>
+                </article>
+            </div>
+        </div>
+    </main> <!-- Modals -->
+    <div id="next-lesson-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4" aria-hidden="true">
+        <!-- Modal Overlay -->
+        <div id="modal-overlay" class="fixed inset-0 bg-black/50 backdrop-blur-sm transition-opacity"></div>
+
+        <!-- Modal Content -->
+        <div class="relative w-full max-w-md p-6 bg-white rounded-lg shadow-xl transform transition-all">
+            <div class="flex items-start">
+                <div
+                    class="flex-shrink-0 flex items-center justify-center h-12 w-12 rounded-full bg-blue-100 sm:mx-0 sm:h-10 sm:w-10">
+                    <svg class="h-6 w-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.79 4 4 0 1.152-.468 2.185-1.22 2.963C13.978 14.63 13 15.21 13 16h-1v-1.5c0-1.076.62-2.062 1.62-2.887C14.43 10.843 15 10.106 15 9c0-1.105-.895-2-2-2-1.036 0-1.85.738-1.98 1.707L8.228 9zM12 20a1 1 0 100-2 1 1 0 000 2z">
+                        </path>
+                    </svg>
+                </div>
+                <div class="ml-4 text-left">
+                    <h3 class="text-lg font-semibold leading-6 text-white" id="modal-title">Proceed to Next Lesson?
+                    </h3>
+                    <div class="mt-2">
+                        <p class="text-sm text-slate-500">
+                            Are you sure you're ready to move on?
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex items-center justify-center space-x-2 mt-4 pt-4 border-t border-gray-200">
+                <span class="text-sm text-slate-300 hidden sm:inline">Connect with Admin &gt;&gt;&gt;</span>
+                <!-- MODIFIED: Added hidden sm:inline -->
+
+                <div
+                    class="w-8 h-8 rounded-full bg-slate-200 border border-slate-300 flex items-center justify-center overflow-hidden">
+                    <img class="w-full h-full object-cover" src="./images/profile.jpg" alt="Brian's profile picture"
+                        onerror="this.parentElement.innerHTML = `<svg class='w-6 h-6 text-slate-400' fill='currentColor' viewBox='0 0 20 20' xmlns='http://www.w3.org/2000/svg'><path fill-rule='evenodd' d='M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z' clip-rule='evenodd'></path></svg>`">
+                </div>
+
+                <a href="https://www.instagram.com/brian_offl/" target="_blank" rel="noopener noreferrer"
+                    class="insta-btn flex items-center border border-pink-500 text-pink-500 hover:bg-pink-500 hover:text-white text-sm font-medium py-2 px-2 sm:px-3 rounded-lg transition-colors">
+                    <!-- MODIFIED: px-2 sm:px-3 -->
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
+                        xmlns="http://www.w3.org/2000/svg"> <!-- MODIFIED: removed mr-2 -->
+                        <rect x="2" y="2" width="20" height="20" rx="5.657" ry="5.657"></rect>
+                        <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37zm1.5-4.87h.01"></path>
+                    </svg>
+                    <span class="hidden sm:inline-block ml-2 typewriter-button">Insta</span>
+                    <!-- MODIFIED: Added hidden sm:inline-block, ml-2, typewriter-button -->
+                </a>
+                <a href="https://github.com/brianhexer" target="_blank" rel="noopener noreferrer"
+                    class="flex items-center border border-white text-white bg-transparent hover:bg-white hover:text-black text-sm font-medium py-2 px-2 sm:px-3 rounded-lg transition-colors">
+                    <!-- MODIFIED: px-2 sm:px-3 -->
+                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+                        <!-- MODIFIED: removed mr-2 -->
+                        <path
+                            d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z" />
+                    </svg>
+                    <span class="hidden sm:inline-block ml-2 typewriter-button">GitHub</span>
+                    <!-- MODIFIED: Added hidden sm:inline-block, ml-2, typewriter-button -->
+                </a>
+            </div>
+
+            <div class="mt-5 sm:mt-6 sm:flex sm:flex-row-reverse gap-3">
+                <button id="modal-confirm-btn" type="button"
+                    class="inline-flex w-full justify-center rounded-md border border-white bg-transparent px-4 py-2 text-base font-medium text-white shadow-sm hover:bg-white hover:text-black sm:w-auto sm:text-sm transition-colors">
+                    Yes, Proceed
+                </button>
+                <button id="modal-cancel-btn" type="button"
+                    class="mt-3 inline-flex w-full justify-center rounded-md border border-gray-600 bg-transparent px-4 py-2 text-base font-medium text-white shadow-sm hover:bg-white hover:text-black sm:mt-0 sm:w-auto sm:text-sm transition-colors">
+                    Not Yet
+                </button>
+            </div>
+        </div>
+    </div>
+    <!-- Certificate Modal -->
+    <div id="certificate-modal"
+        class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div id="certificate-modal-content"
+            class="certificate-container relative bg-black rounded-xl transform transition-all scale-95 opacity-0 animate-fade-in-up">
+            <div class="certificate-inner relative overflow-hidden">
+                <!-- Background Decoration -->
+                <div class="absolute top-0 left-0 w-32 h-32 border-t-2 border-l-2 border-amber-400/30 rounded-tl-3xl">
+                </div>
+                <div
+                    class="absolute bottom-0 right-0 w-32 h-32 border-b-2 border-r-2 border-amber-400/30 rounded-br-3xl">
+                </div>
+
+                <div class="cert-header mb-8">
+                    <h1 class="cert-title">Certificate of Mastery</h1>
+                    <p class="cert-subtitle">This certifies that</p>
+                </div>
+
+                <div class="cert-name-container my-8">
+                    <h2 id="cert-student-name" class="cert-name">Student Name</h2>
+                </div>
+
+                <div class="cert-body">
+                    <p>Has successfully completed all requirements of the<br><span
+                            class="text-blue-400 font-semibold">Mandarin Guide Course</span></p>
+                    <p class="mt-4 text-sm text-slate-400">Level 4: Advanced Proficiency</p>
+                </div>
+
+                <div class="cert-footer flex justify-between items-end mt-12 px-8">
+                    <div class="cert-sign text-center">
+                        <div class="sign-img">Brian Hexer</div>
+                        <div class="sign-label border-t border-slate-600 pt-2 mt-1 mx-auto w-32">Course Creator</div>
+                    </div>
+                    <div class="cert-date text-center">
+                        <div id="cert-date-display" class="text-cyan-400 font-mono mb-1">2023.12.31</div>
+                        <div class="sign-label border-t border-slate-600 pt-2 mt-1 mx-auto w-32">Date of Issue</div>
+                    </div>
+                </div>
+
+                <!-- Watermark -->
+                <div
+                    class="absolute inset-0 flex items-center justify-center opacity-[0.03] pointer-events-none select-none">
+                    <svg class="w-96 h-96 text-white" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 2L1 21h22L12 2zm0 3.516L20.297 19H3.703L12 5.516z" />
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Action Buttons (Hidden in Print) -->
+            <div class="cert-actions absolute -bottom-16 left-0 right-0 flex justify-center gap-4">
+                <button onclick="window.print()"
+                    class="px-6 py-2 bg-blue-600 text-white rounded-full font-bold shadow-lg hover:bg-blue-700 flex items-center transition-transform hover:scale-105">
+                    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z">
+                        </path>
+                    </svg>
+                    Print / Save PDF
+                </button>
+                <button onclick="closeCertificate()"
+                    class="px-6 py-2 bg-white/10 text-white rounded-full font-bold backdrop-blur-sm hover:bg-white/20 transition-colors">
+                    Close
+                </button>
+            </div>
+        </div>
+    </div>
+    <!-- END MODAL -->
+    <div id="search-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4" aria-hidden="true">
+        <!-- Modal Overlay -->
+        <div id="search-modal-overlay" class="fixed inset-0 bg-black/50 backdrop-blur-sm transition-opacity"></div>
+
+        <!-- Modal Content -->
+        <div
+            class="relative w-full max-w-lg p-0 bg-white rounded-lg shadow-xl transform transition-all overflow-hidden">
+            <!-- Search Input -->
+            <div class="relative p-4">
+                <input type="search" id="search-input" placeholder="Search lessons..."
+                    class="w-full pl-10 pr-12 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                    <svg class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2"
+                        viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                    </svg>
+                </div>
+                <button id="search-modal-close" aria-label="Close search"
+                    class="absolute inset-y-0 right-0 pr-4 flex items-center text-slate-400 hover:text-slate-300 transition-colors">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Search Results -->
+            <div id="search-results-container" class="max-h-96 overflow-y-auto p-4 border-t border-slate-200">
+                <p class="text-center text-slate-400">Type to search for lessons.</p>
+            </div>
+        </div>
+    </div>
+    <!-- END SEARCH MODAL -->
+</body>
+
+</html>

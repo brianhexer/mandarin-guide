@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mandarin Guide</title>
+    <meta name="theme-color" content="#000000" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/layout.js" defer></script>
+    <script src="js/app.js" defer></script>
+</head>
+
+<body class="bg-black text-white">
+    <main class="main-content pb-24">
+        <div class="p-6 md:p-10">
+            <div class="w-full max-w-[95%] mx-auto">
+                <article class="content-page card p-6 mb-8" data-page-id="lesson13">
+                    <div class="flex items-center justify-between mb-6">
+                        <h3 class="card-title text-xl font-semibold">Lesson 13: Measure Words (量词)</h3>
+                        <span class="text-sm font-mono text-blue-400 bg-blue-400/10 px-2 py-1 rounded">Level 2</span>
+                    </div>
+                    <p class="mb-5 text-slate-400 leading-relaxed">Measure words (classifiers) are a major feature of
+                        Mandarin. In English, we use them for some nouns (e.g., "a *sheet* of paper," "a *cup* of
+                        tea"). In Mandarin, you must use a measure word *every time* you count a noun. You cannot
+                        say "one book"; you must say "one *[measure word for books]* book."</p>
+
+                    <h4 class="font-semibold mt-6 mb-3 text-lg text-white">The Basic Structure</h4>
+                    <p class="mb-4 text-slate-400">The measure word always goes between the number and the noun.</p>
+                    <p class="mb-4 text-sm font-semibold text-white">Structure: <code
+                            class="pinyin">Number + Measure Word (MW) + Noun</code></p>
+                    <ul class="space-y-4">
+                        <li><strong>One person:</strong> <span class="hanzi" data-speak="一个人">一个人</span> (<span
+                                class="pinyin">yí ge rén</span>)
+                            <br><small class="text-slate-400">Not <span class="pinyin">yi rén</span>. <span
+                                    class="hanzi" data-speak="个">个</span> (<span class="pinyin">ge</span>) is the
+                                measure word.</small>
+                        </li>
+                        <li><strong>This person:</strong> <span class="hanzi" data-speak="这个人">这个人</span> (<span
+                                class="pinyin">zhè ge rén</span>)
+                            <br><small class="text-slate-400">The rule also applies to "this" (<span class="hanzi"
+                                    data-speak="这">这</span>, <span class="pinyin">zhè</span>) and "that" (<span
+                                    class="hanzi" data-speak="那">那</span>, <span class="pinyin">nà</span>).</small>
+                        </li>
+                        <li><strong>How many people?:</strong> <span class="hanzi" data-speak="几个人？">几个人？</span>
+                            (<span class="pinyin">ji ge rén?</span>)
+                            <br><small class="text-slate-400">It's also used with "how many/a few" (<span class="hanzi"
+                                    data-speak="几">几</span>, <span class="pinyin">ji</span>).</small>
+                        </li>
+                    </ul>
+
+                    <h4 class="font-semibold mt-8 mb-3 text-lg text-white">Common Measure Words</h4>
+                    <p class="mb-4 text-slate-400">Different nouns take different measure words. When in doubt, <span
+                            class="hanzi" data-speak="個">個</span> (<span class="pinyin">ge</span>) is the most
+                        common and often acceptable, but learning the correct one is best.</p>
+                    <div class="overflow-x-auto">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>MW (Simp.)</th>
+                                    <th>Pinyin</th>
+                                    <th>Used For (Examples)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><span class="hanzi" data-speak="个">个</span></td>
+                                    <td><span class="pinyin">ge</span></td>
+                                    <td>The "general" measure word. Used for people, abstract things, fruit, etc.
+                                        <br><small class->(e.g., <span class="hanzi" data-speak="一个人">一个人</span> one
+                                            person, <span class="hanzi" data-speak="三个苹果">三个苹果</span> three
+                                            apples)</small>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><span class="hanzi" data-speak="杯">杯</span></td>
+                                    <td><span class="pinyin">bei</span></td>
+                                    <td>"Cup" - for drinks.
+                                        <br><small class->(e.g., <span class="hanzi" data-speak="一杯茶">一杯茶</span> one
+                                            cup of tea, <span class="hanzi" data-speak="两杯咖啡">两杯咖啡</span> two cups
+                                            of coffee)</small>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><span class="hanzi" data-speak="本">本</span></td>
+                                    <td><span class="pinyin">ben</span></td>
+                                    <td>For bound items like books, magazines.
+                                        <br><small class->(e.g., <span class="hanzi" data-speak="一本书">一本书</span> one
+                                            book)</small>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><span class="hanzi" data-speak="张">张</span></td>
+                                    <td><span class="pinyin">zhang</span></td>
+                                    <td>For flat, paper-like objects.
+                                        <br><small class->(e.g., <span class="hanzi" data-speak="一张桌子">一张桌子</span>
+                                            one table, <span class="hanzi" data-speak="一张纸">一张纸</span> one sheet of
+                                            paper, <span class="hanzi" data-speak="一张票">一张票</span> one
+                                            ticket)</small>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><span class="hanzi" data-speak="位">位</span></td>
+                                    <td><span class="pinyin">wèi</span></td>
+                                    <td>Polite measure word for people.
+                                        <br><small class->(e.g., <span class="hanzi" data-speak="一位老师">一位老师</span>
+                                            one teacher, <span class="hanzi" data-speak="两位客人">两位客人</span> two
+                                            guests)</small>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><span class="hanzi" data-speak="只">只</span></td>
+                                    <td><span class="pinyin">zhi</span></td>
+                                    <td>For most animals (cats, dogs, birds).
+                                        <br><small class->(e.g., <span class="hanzi" data-speak="一只狗">一只狗</span> one
+                                            dog, <span class="hanzi" data-speak="三只猫">三只猫</span> three cats)</small>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><span class="hanzi" data-speak="条">条</span></td>
+                                    <td><span class="pinyin">tiáo</span></td>
+                                    <td>For long, thin, flexible objects.
+                                        <br><small class->(e.g., <span class="hanzi" data-speak="一条鱼">一条鱼</span> one
+                                            fish, <span class="hanzi" data-speak="一条裤子">一条裤子</span> one pair of
+                                            pants, <span class="hanzi" data-speak="一条河">一条河</span> one
+                                            river)</small>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="callout p-4 mt-8">
+                        <h5 class="font-bold mb-2">Crucial Rule: 二 (èr) vs. 两 (liang) Revisited</h5>
+                        <p class="text-sm">In Lesson 4, we learned that <span class="pinyin">èr</span> is for
+                            counting and <span class="pinyin">liang</span> is for "two of something." This
+                            "something" is the measure word!</p>
+                        <ul class="list-disc list-inside mt-2 text-sm space-y-2">
+                            <li>**You MUST use <span class="hanzi" data-speak="两">两</span> (<span
+                                    class="pinyin">liang</span>) when you mean "two of [Noun]" with a measure
+                                word.**</li>
+                            <li><strong>Correct:</strong> <span class="hanzi" data-speak="两个人">两个人</span> (<span
+                                    class="pinyin">liang ge rén</span>) - Two people.</li>
+                            <li><strong>Correct:</strong> <span class="hanzi" data-speak="两本书">两本书</span> (<span
+                                    class="pinyin">liang ben shu</span>) - Two books.</li>
+                            <li><strong>Correct:</strong> <span class="hanzi" data-speak="两杯茶">两杯茶</span> (<span
+                                    class="pinyin">liang bei chá</span>) - Two cups of tea.</li>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <h4 class="font-semibold mt-8 mb-3 text-lg text-white">Grammar Note: This and That</h4>
+                    <div class="callout p-4 mb-6 bg-slate-800/50 border-l-4 border-slate-500">
+                        <p class="text-slate-300 text-sm">
+                            Measure words aren't just for counting numbers. You MUST use them with "This" (<span
+                                class="hanzi" data-speak="这">这</span> zhè) and "That" (<span class="hanzi"
+                                data-speak="那">那</span> nà).
+                        </p>
+                        <p class="text-slate-300 text-sm mt-2">
+                            <strong>Structure:</strong> This/That + Measure Word + Noun
+                        </p>
+                        <ul class="list-disc list-inside mt-2 text-sm text-slate-400 space-y-1">
+                            <li><span class="hanzi" data-speak="这本书">这本书</span> (Zhè běn shū) - This book.</li>
+                            <li><span class="hanzi" data-speak="那个人">那个人</span> (Nà ge rén) - That person.</li>
+                            <li><span class="text-red-400">Incorrect:</span> Zhè shū (This book). You need the measure
+                                word!</li>
+                        </ul>
+                    </div>
+
+                    <h4 class="font-semibold mt-8 mb-3 text-lg text-white">Practice Dialogue: At the Café</h4>
+                    <div class="space-y-4 bg-slate-800/50 p-4 rounded-lg border border-slate-700 mb-8">
+                        <div>
+                            <p><strong>A:</strong> <span class="hanzi" data-speak="我要一杯咖啡。">我要一杯咖啡。</span> (Wǒ yào yì
+                                bēi kāfēi.)</p>
+                            <p class="text-sm text-slate-400">I want a cup of coffee. (MW: bēi)</p>
+                        </div>
+                        <div>
+                            <p><strong>B:</strong> <span class="hanzi" data-speak="还要什么吗？">还要什么吗？</span> (Hái yào shénme
+                                ma?)</p>
+                            <p class="text-sm text-slate-400">Want anything else?</p>
+                        </div>
+                        <div>
+                            <p><strong>A:</strong> <span class="hanzi" data-speak="还要两个三明治。">还要两个三明治。</span> (Hái yào
+                                liǎng ge sānmíngzhì.)</p>
+                            <p class="text-sm text-slate-400">Also want two sandwiches. (MW: ge; Number: liǎng)</p>
+                        </div>
+                        <div>
+                            <p><strong>B:</strong> <span class="hanzi" data-speak="好的，一共两百块。">好的，一共两百块。</span> (Hǎo de,
+                                yí gòng liǎng bǎi kuài.)</p>
+                            <p class="text-sm text-slate-400">Okay, total 200 kuai. (Money: kuài)</p>
+                        </div>
+                    </div>
+
+                    <h4 class="font-semibold mt-8 mb-3 text-lg text-white">Test Yourself: Pick the Measure Word</h4>
+                    <p class="text-slate-400 mb-4">Choose from: <span class="font-mono text-blue-300">gè, běn, zhāng,
+                            tiáo, zhī</span></p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
+                        <div class="bg-slate-900 p-4 rounded border border-slate-800">
+                            <p class="mb-2 font-bold text-white">1. Ticket (<span class="hanzi" data-speak="票">票</span>
+                                piào)</p>
+                            <details class="group">
+                                <summary
+                                    class="cursor-pointer text-blue-400 hover:text-blue-300 transition-colors list-none font-medium text-sm">
+                                    Reveal Answer</summary>
+                                <div class="mt-2 text-slate-300 pl-4 border-l-2 border-blue-500/30">
+                                    <span class="hanzi" data-speak="一张票">一张票</span> (Yì zhāng piào) - Because it's flat.
+                                </div>
+                            </details>
+                        </div>
+                        <div class="bg-slate-900 p-4 rounded border border-slate-800">
+                            <p class="mb-2 font-bold text-white">2. Dog (<span class="hanzi" data-speak="狗">狗</span>
+                                gǒu)</p>
+                            <details class="group">
+                                <summary
+                                    class="cursor-pointer text-blue-400 hover:text-blue-300 transition-colors list-none font-medium text-sm">
+                                    Reveal Answer</summary>
+                                <div class="mt-2 text-slate-300 pl-4 border-l-2 border-blue-500/30">
+                                    <span class="hanzi" data-speak="一只狗">一只狗</span> (Yì zhī gǒu) - For animals.
+                                </div>
+                            </details>
+                        </div>
+                    </div>
+
+                    <div class="page-footer-nav">
+                        <div class="flex gap-3"><button class="prev-page-btn" data-prev-page-id="lesson12"><svg
+                                    class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M7 16l-4-4m0 0l4-4m-4 4h18"></path>
+                                </svg><span>Previous Lesson</span></button><button class="home-page-btn"
+                                data-home-page-id="home"><svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor"
+                                    viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6-4a1 1 0 001-1v-4a1 1 0 00-1-1H9a1 1 0 00-1 1v4a1 1 0 001 1h1z">
+                                    </path>
+                                </svg><span>Home</span></button></div>
+                        <div class="flex gap-3"><button class="mark-complete-btn" data-page-id="lesson13"><svg
+                                    class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg><span>Mark as Completed</span></button><button class="next-page-btn"
+                                data-next-page-id="lesson14"><span>Next Lesson</span><svg class="w-5 h-5 ml-2"
+                                    fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                                </svg></button></div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </main> <!-- Modals -->
+    <div id="next-lesson-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4" aria-hidden="true">
+        <!-- Modal Overlay -->
+        <div id="modal-overlay" class="fixed inset-0 bg-black/50 backdrop-blur-sm transition-opacity"></div>
+
+        <!-- Modal Content -->
+        <div class="relative w-full max-w-md p-6 bg-white rounded-lg shadow-xl transform transition-all">
+            <div class="flex items-start">
+                <div
+                    class="flex-shrink-0 flex items-center justify-center h-12 w-12 rounded-full bg-blue-100 sm:mx-0 sm:h-10 sm:w-10">
+                    <svg class="h-6 w-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.79 4 4 0 1.152-.468 2.185-1.22 2.963C13.978 14.63 13 15.21 13 16h-1v-1.5c0-1.076.62-2.062 1.62-2.887C14.43 10.843 15 10.106 15 9c0-1.105-.895-2-2-2-1.036 0-1.85.738-1.98 1.707L8.228 9zM12 20a1 1 0 100-2 1 1 0 000 2z">
+                        </path>
+                    </svg>
+                </div>
+                <div class="ml-4 text-left">
+                    <h3 class="text-lg font-semibold leading-6 text-white" id="modal-title">Proceed to Next Lesson?
+                    </h3>
+                    <div class="mt-2">
+                        <p class="text-sm text-slate-500">
+                            Are you sure you're ready to move on?
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex items-center justify-center space-x-2 mt-4 pt-4 border-t border-gray-200">
+                <span class="text-sm text-slate-300 hidden sm:inline">Connect with Admin &gt;&gt;&gt;</span>
+                <!-- MODIFIED: Added hidden sm:inline -->
+
+                <div
+                    class="w-8 h-8 rounded-full bg-slate-200 border border-slate-300 flex items-center justify-center overflow-hidden">
+                    <img class="w-full h-full object-cover" src="./images/profile.jpg" alt="Brian's profile picture"
+                        onerror="this.parentElement.innerHTML = `<svg class='w-6 h-6 text-slate-400' fill='currentColor' viewBox='0 0 20 20' xmlns='http://www.w3.org/2000/svg'><path fill-rule='evenodd' d='M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z' clip-rule='evenodd'></path></svg>`">
+                </div>
+
+                <a href="https://www.instagram.com/brian_offl/" target="_blank" rel="noopener noreferrer"
+                    class="insta-btn flex items-center border border-pink-500 text-pink-500 hover:bg-pink-500 hover:text-white text-sm font-medium py-2 px-2 sm:px-3 rounded-lg transition-colors">
+                    <!-- MODIFIED: px-2 sm:px-3 -->
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
+                        xmlns="http://www.w3.org/2000/svg"> <!-- MODIFIED: removed mr-2 -->
+                        <rect x="2" y="2" width="20" height="20" rx="5.657" ry="5.657"></rect>
+                        <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37zm1.5-4.87h.01"></path>
+                    </svg>
+                    <span class="hidden sm:inline-block ml-2 typewriter-button">Insta</span>
+                    <!-- MODIFIED: Added hidden sm:inline-block, ml-2, typewriter-button -->
+                </a>
+                <a href="https://github.com/brianhexer" target="_blank" rel="noopener noreferrer"
+                    class="flex items-center border border-white text-white bg-transparent hover:bg-white hover:text-black text-sm font-medium py-2 px-2 sm:px-3 rounded-lg transition-colors">
+                    <!-- MODIFIED: px-2 sm:px-3 -->
+                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+                        <!-- MODIFIED: removed mr-2 -->
+                        <path
+                            d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z" />
+                    </svg>
+                    <span class="hidden sm:inline-block ml-2 typewriter-button">GitHub</span>
+                    <!-- MODIFIED: Added hidden sm:inline-block, ml-2, typewriter-button -->
+                </a>
+            </div>
+
+            <div class="mt-5 sm:mt-6 sm:flex sm:flex-row-reverse gap-3">
+                <button id="modal-confirm-btn" type="button"
+                    class="inline-flex w-full justify-center rounded-md border border-white bg-transparent px-4 py-2 text-base font-medium text-white shadow-sm hover:bg-white hover:text-black sm:w-auto sm:text-sm transition-colors">
+                    Yes, Proceed
+                </button>
+                <button id="modal-cancel-btn" type="button"
+                    class="mt-3 inline-flex w-full justify-center rounded-md border border-gray-600 bg-transparent px-4 py-2 text-base font-medium text-white shadow-sm hover:bg-white hover:text-black sm:mt-0 sm:w-auto sm:text-sm transition-colors">
+                    Not Yet
+                </button>
+            </div>
+        </div>
+    </div>
+    <!-- END MODAL -->
+    <div id="search-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4" aria-hidden="true">
+        <!-- Modal Overlay -->
+        <div id="search-modal-overlay" class="fixed inset-0 bg-black/50 backdrop-blur-sm transition-opacity"></div>
+
+        <!-- Modal Content -->
+        <div
+            class="relative w-full max-w-lg p-0 bg-white rounded-lg shadow-xl transform transition-all overflow-hidden">
+            <!-- Search Input -->
+            <div class="relative p-4">
+                <input type="search" id="search-input" placeholder="Search lessons..."
+                    class="w-full pl-10 pr-12 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                    <svg class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2"
+                        viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                    </svg>
+                </div>
+                <button id="search-modal-close" aria-label="Close search"
+                    class="absolute inset-y-0 right-0 pr-4 flex items-center text-slate-400 hover:text-slate-300 transition-colors">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Search Results -->
+            <div id="search-results-container" class="max-h-96 overflow-y-auto p-4 border-t border-slate-200">
+                <p class="text-center text-slate-400">Type to search for lessons.</p>
+            </div>
+        </div>
+    </div>
+    <!-- END SEARCH MODAL -->
+</body>
+
+</html>

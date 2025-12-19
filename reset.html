@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>APP PURGE // RESET TOOL</title>
+    <style>
+        body {
+            background-color: #000;
+            color: #0d0;
+            /* Slightly darker default green */
+            font-family: 'Courier New', Courier, monospace;
+            margin: 0;
+            padding: 0;
+            /* Remove padding */
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+        }
+
+        #terminal {
+            width: 100%;
+            height: 100%;
+            /* Full height */
+            max-width: none;
+            /* Remove width limit */
+            border: none;
+            /* No border needed for full screen */
+            padding: 80px 20px 20px 20px;
+            /* Padding for header */
+            overflow-y: auto;
+            background: #000;
+            box-sizing: border-box;
+            text-align: left;
+            font-size: 14px;
+            /* Slightly larger text */
+            line-height: 1.3;
+        }
+
+        .line {
+            white-space: pre-wrap;
+            word-break: break-all;
+        }
+
+        .flash {
+            animation: flash 0.2s infinite;
+        }
+
+        @keyframes flash {
+            0% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0;
+            }
+
+            100% {
+                opacity: 1;
+            }
+        }
+
+        /* Cyberpunk Button Base */
+        .btn {
+            background: rgba(0, 0, 0, 0.8);
+            color: #0f0;
+            border: 2px solid #0f0;
+            padding: 15px 40px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 1.5rem;
+            font-weight: bold;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            transition: all 0.1s;
+            position: relative;
+            clip-path: polygon(15px 0, 100% 0, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%, 0 15px);
+            z-index: 1000;
+            box-shadow: 0 0 10px rgba(0, 255, 0, 0.3), inset 0 0 10px rgba(0, 255, 0, 0.1);
+            opacity: 0;
+            /* Hidden by default */
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent 5%, rgba(0, 255, 0, 0.1) 5%, transparent 10%);
+            background-size: 10px 10px;
+            opacity: 0.5;
+            z-index: -1;
+        }
+
+        .btn:hover {
+            background: rgba(0, 255, 0, 0.1);
+            text-shadow: 2px 0 rgba(255, 0, 0, 0.5), -2px 0 rgba(0, 0, 255, 0.5);
+            box-shadow: 0 0 20px rgba(0, 255, 0, 0.6), inset 0 0 20px rgba(0, 255, 0, 0.2);
+            transform: scale(1.02);
+        }
+
+        /* Danger / Wipe Button */
+        .btn-danger {
+            border-color: #f00;
+            color: #f00;
+            box-shadow: 0 0 15px rgba(255, 0, 0, 0.3), inset 0 0 10px rgba(255, 0, 0, 0.1);
+        }
+
+        .btn-danger::before {
+            background: linear-gradient(45deg, transparent 5%, rgba(255, 0, 0, 0.1) 5%, transparent 10%);
+        }
+
+        .btn-danger:hover {
+            background: rgba(255, 0, 0, 0.15);
+            color: #f00;
+            box-shadow: 0 0 30px rgba(255, 0, 0, 0.7), inset 0 0 20px rgba(255, 0, 0, 0.3);
+            text-shadow: 3px 0 rgba(0, 255, 255, 0.7), -3px 0 rgba(255, 255, 0, 0.7);
+            animation: glitch-anim 0.3s infinite;
+        }
+
+        /* Abort / Safe Button */
+        .btn-abort {
+            border-color: #0ff;
+            color: #0ff;
+            box-shadow: 0 0 15px rgba(0, 255, 255, 0.3), inset 0 0 10px rgba(0, 255, 255, 0.1);
+        }
+
+        .btn-abort::before {
+            background: linear-gradient(45deg, transparent 5%, rgba(0, 255, 255, 0.1) 5%, transparent 10%);
+        }
+
+        .btn-abort:hover {
+            background: rgba(0, 255, 255, 0.15);
+            color: #0ff;
+            box-shadow: 0 0 30px rgba(0, 255, 255, 0.7), inset 0 0 20px rgba(0, 255, 255, 0.3);
+            text-shadow: 3px 0 rgba(255, 0, 255, 0.7), -3px 0 rgba(255, 255, 0, 0.7);
+        }
+
+        @keyframes glitch-anim {
+            0% {
+                clip-path: polygon(15px 0, 100% 0, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%, 0 15px);
+                transform: translate(0);
+            }
+
+            20% {
+                clip-path: polygon(15px 2px, 100% 0, 100% calc(100% - 15px), calc(100% - 5px) 100%, 0 100%, 0 15px);
+                transform: translate(-2px, 2px);
+            }
+
+            40% {
+                clip-path: polygon(15px 0, 100% 0, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%, 5px 15px);
+                transform: translate(2px, -1px);
+            }
+
+            60% {
+                clip-path: polygon(15px 0, 100% 5px, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%, 0 15px);
+                transform: translate(-1px, 1px);
+            }
+
+            80% {
+                clip-path: polygon(15px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 15px) 100%, 5px 100%, 0 15px);
+                transform: translate(1px, -2px);
+            }
+
+            100% {
+                clip-path: polygon(15px 0, 100% 0, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%, 0 15px);
+                transform: translate(0);
+            }
+        }
+
+        @keyframes glitch-appear {
+            0% {
+                opacity: 0;
+                transform: scale(0.9) skew(50deg);
+                filter: hue-rotate(90deg) blur(5px);
+            }
+
+            20% {
+                opacity: 1;
+                transform: scale(1.1) skew(-30deg);
+                filter: hue-rotate(-90deg);
+            }
+
+            40% {
+                opacity: 0;
+                transform: scale(0.9) skew(20deg);
+            }
+
+            50% {
+                opacity: 1;
+                transform: translateX(-10px) skew(40deg);
+            }
+
+            60% {
+                opacity: 0.8;
+                transform: translateX(10px) skew(-10deg);
+            }
+
+            80% {
+                opacity: 0.5;
+                transform: scale(0.95) skew(5deg);
+            }
+
+            100% {
+                opacity: 1;
+                transform: scale(1) skew(0);
+                filter: none;
+            }
+        }
+
+        .glitch-in {
+            animation: glitch-appear 0.4s steps(5) forwards;
+            opacity: 1 !important;
+            pointer-events: auto !important;
+        }
+
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(to bottom, transparent 50%, rgba(0, 0, 0, 0.5) 50%);
+        background-size: 100% 4px;
+        pointer-events: none;
+        z-index: 999;
+        opacity: 0.2;
+        }
+
+        h1 {
+            position: fixed;
+            top: 20px;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            margin: 0;
+            text-shadow: 0 0 10px #0f0;
+            z-index: 100;
+            pointer-events: none;
+            background: linear-gradient(to bottom, #000 0%, transparent 100%);
+            padding-bottom: 20px;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #000;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #0f0;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="scanline"></div>
+    <div id="terminal"></div>
+
+    <div id="btn-container"
+        style="position: fixed; bottom: 40px; left: 0; width: 100%; display: flex; justify-content: center; gap: 20px; z-index: 1000;">
+        <button id="cancel-btn" class="btn btn-abort" onclick="window.location.href = 'index.html'">ABORT
+            SEQUENCE</button>
+        <button id="purge-btn" class="btn btn-danger" onclick="startTheHack()">INITIATE APP
+            RESET</button>
+    </div>
+
+    <!-- Manual Reboot Button (Initially Hidden) -->
+    <div id="controls-area" style="margin-top: 20px;"></div>
+
+    <script>
+        const terminal = document.getElementById('terminal');
+        const purgeBtn = document.getElementById('purge-btn');
+        const btnContainer = document.getElementById('btn-container');
+        let isAutoScrolling = true;
+
+        // Cosmetic Clean URL
+        const path = window.location.pathname;
+        if (path.endsWith('.html') || window.location.search) {
+            const cleanPath = path.replace('.html', '');
+            window.history.replaceState({}, '', cleanPath);
+        }
+
+        function log(text) {
+            const div = document.createElement('div');
+            div.className = 'line';
+            div.innerHTML = text.startsWith('[') || text.startsWith('<') ? text : `> ${text}`;
+            terminal.appendChild(div);
+            if (isAutoScrolling) terminal.scrollTop = terminal.scrollHeight;
+            return div;
+        }
+
+        function sleep(ms) {
+            return new Promise(resolve => setTimeout(resolve, ms));
+        }
+
+        async function typeLine(text, speed = 30) {
+            const div = document.createElement('div');
+            div.className = 'line';
+            terminal.appendChild(div);
+            if (isAutoScrolling) terminal.scrollTop = terminal.scrollHeight;
+
+            for (let i = 0; i < text.length; i++) {
+                div.textContent += text.charAt(i);
+                await sleep(speed);
+            }
+            return div;
+        }
+
+        async function typeCommand(command, speed = 50) {
+            const div = document.createElement('div');
+            div.className = 'line';
+            // Neon green prompt
+            div.innerHTML = '<span style="color: #0f0;">root@mandarin-guide:~#</span> ';
+            terminal.appendChild(div);
+            if (isAutoScrolling) terminal.scrollTop = terminal.scrollHeight;
+
+            for (let i = 0; i < command.length; i++) {
+                div.innerHTML += command.charAt(i);
+                await sleep(speed);
+            }
+            return div;
+        }
+
+        async function runIntro() {
+            await sleep(800);
+
+            // 1. Type the command
+            await typeCommand("./factory_reset.sh --force-wipe", 50);
+            await sleep(500);
+
+            // 2. Simulate "Enter" key and script starting
+            log("<br>");
+
+            const lines = [
+                "[SYSTEM] Initializing maintenance protocol...",
+                "[STORAGE] Connecting to local application storage...",
+                "[AUTH] Verifying user permissions... ACCESS GRANTED.",
+                "STATUS: USER MANUALLY INITIATED DATA WIPE.",
+                "ACTION: FULL FACTORY RESET REQUESTED."
+            ];
+
+            for (const line of lines) {
+                log(line);
+                await sleep(100);
+            }
+
+            await sleep(200);
+            log("<br>");
+
+            const lastLine = await typeLine("Waiting for final confirmation...", 30);
+            lastLine.innerHTML += '<span class="flash">_</span>';
+
+            await sleep(800);
+
+            // Reveal buttons
+            const cancelBtn = document.getElementById('cancel-btn');
+            const purgeBtn = document.getElementById('purge-btn');
+
+            cancelBtn.classList.add('glitch-in');
+            await sleep(600);
+            purgeBtn.classList.add('glitch-in');
+        }
+
+        function openApp() {
+            window.location.href = 'index.html?t=' + Date.now();
+        }
+
+        async function startTheHack() {
+            // Instant start - no confirm needed
+            // purgeBtn.style.display = 'none'; // Don't just hide one, hide container
+            btnContainer.style.transition = "opacity 0.2s";
+            btnContainer.style.opacity = '0';
+            btnContainer.style.pointerEvents = 'none';
+
+            // --- REAL CLEANUP (Run FIRST to guarantee wipe) ---
+            try {
+                console.log("Starting cleanup...");
+
+                // 1. Clear Local Storage & Session Storage & Cookies
+                localStorage.clear();
+                sessionStorage.clear();
+                document.cookie.split(";").forEach((c) => {
+                    document.cookie = c.replace(/^ +/, "").replace(/=.*/, "=;expires=" + new Date().toUTCString() + ";path=/");
+                });
+
+                // 2. Unregister Service Workers
+                if ('serviceWorker' in navigator) {
+                    const regs = await navigator.serviceWorker.getRegistrations();
+                    for (const reg of regs) await reg.unregister();
+                }
+
+                // 3. Clear Cache API
+                if ('caches' in window) {
+                    const keys = await caches.keys();
+                    for (const key of keys) await caches.delete(key);
+                }
+
+                // 4. Try to clear IndexedDB (Common for PWA storage libs)
+                if ('indexedDB' in window) {
+                    const dbs = await window.indexedDB.databases ? await window.indexedDB.databases() : [];
+                    for (const db of dbs) {
+                        window.indexedDB.deleteDatabase(db.name);
+                    }
+                }
+
+                console.log("Cleanup complete.");
+            } catch (e) {
+                console.error("Cleanup error (ignoring to show visual)", e);
+            }
+            // --------------------------------------------------
+
+            // High-density "Hacker" Loop
+            const startTime = Date.now();
+
+            // 1. Fast Scroll Phase (Full Width/High Density)
+            const processes = [
+                "RenderThread", "GPU_Process", "V8_GarbageCollector", "ServiceWorker_Thread", "DOM_LayoutEngine", "Network_IO", "IndexedDB_Server"
+            ];
+
+            const operations = [
+                "Force_Deallocation_Vector",
+                "Invalidate_Cache_Partition",
+                "Unlink_Memory_Page_Table",
+                "Flush_Write_Buffer_Immediate",
+                "Drop_Database_Constraint_Key",
+                "Revoke_Security_Certificate_Chain",
+                "Zero_Fill_Sector_Boundary"
+            ];
+
+            while (Date.now() - startTime < 4000) {
+                let chunk = "";
+                for (let i = 0; i < 4; i++) { // 4 lines per batch
+                    const ts = new Date().toISOString();
+                    const pid = Math.floor(Math.random() * 99999);
+                    const ptr = "0x" + Math.random().toString(16).substr(2, 16).toUpperCase();
+                    const process = processes[Math.floor(Math.random() * processes.length)];
+                    const op = operations[Math.floor(Math.random() * operations.length)];
+                    const target = "mem_addr_" + Math.random().toString(36).substr(2, 12);
+
+                    // Construct a VERY long line to fill the screen
+                    // Format: [TIMESTAMP] [PID] [PROCESS] PTR : OPERATION >> TARGET // STATUS
+                    // User Request: "Dont use so many colors" -> Monochrome Green with opacity variations
+                    let line = `<span style="color:rgba(0,255,0,0.6);">[${ts}]</span> <span style="color:rgba(0,255,0,0.8);">[PID:${pid}]</span> <span style="color:#0f0;">[${process}]</span> <span style="color:rgba(0,255,0,0.7);">${ptr}</span> : ${op} >> ${target} <span style="color:#fff;">// DELETED</span>`;
+
+                    // Occasionally add a "Raw Hex Dump" line that spans the whole width
+                    if (Math.random() > 0.85) {
+                        const longHex = Array(8).fill(0).map(() => Math.random().toString(16).substr(2, 8).toUpperCase()).join(' ');
+                        line = `<span style="color:rgba(0,255,0,0.4);">DUMP: ${longHex} |........................|</span>`;
+                    }
+
+                    chunk += line + "<br>";
+                }
+                log(chunk);
+                await sleep(20);
+            }
+
+            // 2. Critical App Data Wipe (The "Real" Logs)
+            const appLogs = [
+                "Detaching React Components... [OK]",
+                "Unmounting Virtual DOM... [OK]",
+                "Clearing 'Mandarin Guide' LocalStorage... [WIPED]",
+                "Pruning HSK Vocabulary Cache... [DELETED]",
+                "Resetting User Study Progress... [0%]",
+                "Revoking Audio API Permissions... [DONE]",
+                "Unregistering Service Worker... [SUCCESS]",
+                "Flushing DNS Cache... [OK]",
+                "Disconnecting WebSocket... [CLOSED]"
+            ];
+
+            for (const msg of appLogs) {
+                log(`<span style="color:#fff; font-weight:bold;">${msg}</span>`);
+                await sleep(100);
+            }
+
+            log("<br><br>");
+            log("<span class='flash' style='font-size:1.5em; color: white; background: #000; padding: 5px;'>APPLICATION RESET COMPLETE.</span>");
+            log("RELOADING APPLICATION...");
+
+            // Auto redirect fallback
+            setTimeout(() => {
+                openApp();
+            }, 2000);
+        }
+
+        // Start the intro animation
+        runIntro();
+    </script>
+</body>
+
+</html>

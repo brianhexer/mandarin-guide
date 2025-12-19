@@ -1,0 +1,168 @@
+/* --- Digital Certificate Styles --- */
+.certificate-container {
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 3rem;
+    position: relative;
+    background: linear-gradient(135deg, #000000 0%, #0a0a0a 100%);
+    border: 2px solid transparent;
+    border-radius: 12px;
+    background-clip: padding-box;
+    box-shadow: 0 0 50px rgba(0, 0, 0, 0.8);
+    overflow: hidden;
+}
+
+/* Golden/Neon Border Effect */
+.certificate-container::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    background: linear-gradient(45deg, #fbbf24, #f59e0b, #3b82f6, #06b6d4, #f59e0b, #fbbf24);
+    z-index: -1;
+    border-radius: 14px;
+    animation: border-rotate 4s linear infinite;
+}
+
+@keyframes border-rotate {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+.certificate-inner {
+    border: 1px solid rgba(251, 191, 36, 0.3);
+    /* Gold tint */
+    padding: 2rem;
+    text-align: center;
+    position: relative;
+    background: rgba(255, 255, 255, 0.02);
+    backdrop-filter: blur(10px);
+}
+
+.cert-title {
+    font-family: 'Playfair Display', serif;
+    /* Or fallback to serif */
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #fbbf24;
+    /* Amber-400 */
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 0.5rem;
+    text-shadow: 0 0 20px rgba(251, 191, 36, 0.4);
+}
+
+.cert-subtitle {
+    color: #a3a3a3;
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    margin-bottom: 3rem;
+}
+
+.cert-name {
+    font-family: 'Inter', sans-serif;
+    font-size: 3rem;
+    font-weight: 800;
+    color: #fff;
+    margin: 1rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    padding-bottom: 1rem;
+    display: inline-block;
+    min-width: 60%;
+}
+
+.cert-body {
+    color: #d4d4d4;
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin-bottom: 3rem;
+}
+
+.cert-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-top: 4rem;
+    padding-top: 1rem;
+}
+
+.cert-sign {
+    border-top: 1px solid #52525b;
+    padding-top: 0.5rem;
+    text-align: center;
+    width: 200px;
+}
+
+.sign-img {
+    font-family: 'Dancing Script', cursive;
+    /* Simulated signature font */
+    font-size: 1.5rem;
+    color: #22d3ee;
+    /* Cyan signature */
+    margin-bottom: 0.2rem;
+}
+
+.sign-label {
+    font-size: 0.8rem;
+    color: #71717a;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+/* Print Styles */
+@media print {
+    body * {
+        visibility: hidden;
+    }
+
+    #certificate-modal-content,
+    #certificate-modal-content * {
+        visibility: visible;
+    }
+
+    #certificate-modal {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        padding: 0;
+        background: #fff;
+        /* Print-friendly background? strict request usually implies preserving look, but printers force white often. Let's force black if possible or just use white for cleaner print. User asked for "digital course certificate". */
+        /* Actually, let's keep it styled but ensure it fits page */
+        background: #000 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    #certificate-modal-content {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        width: 100%;
+        box-shadow: none;
+        border: none;
+    }
+
+    /* Hide buttons in print */
+    .cert-actions {
+        display: none !important;
+    }
+
+    /* Ensure background graphics print */
+    .certificate-container {
+        box-shadow: none;
+    }
+}
